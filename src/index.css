@@ -1,0 +1,423 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/wix-madefor-display';
+@import '@fontsource-variable/wix-madefor-text';
+
+/* Variation Two's typeface (SIL Open Font License, see src/fonts). */
+@font-face {
+  font-family: 'Plus Jakarta Sans Variable';
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('./fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans Variable';
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('./fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
+@custom-variant elite (&:where([data-design='elite'], [data-design='elite'] *));
+
+/* ---------- Design tokens ----------
+   lib/look.ts writes the --t-* values for the chosen accent colour. The blocks below decide
+   which of them each surface uses, so one change reaches the whole site. */
+@theme {
+  --font-sans: 'Wix Madefor Text Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Wix Madefor Display Variable', 'Segoe UI', system-ui, sans-serif;
+
+  /* Deep brand surfaces, the same in both modes */
+  --color-navy: #082d40;
+  --color-navy-deep: #051f2d;
+  --color-petrol: #0b5360;
+  /* Accent: decoration, button fill, small text, and pale tints */
+  --color-accent: #0da99b;
+  --color-strong: #0a8076;
+  --color-strong-hover: #0b5360;
+  --color-link: #0a8076;
+  --color-deep: #0b5360;
+  --color-tint: #b9f2e8;
+  --color-bright: #45d3c3;
+  --color-chip: #dbf8f3;
+  /* Page surfaces and text */
+  --color-page: #ffffff;
+  --color-mist: #f5fafa;
+  --color-surface: #ffffff;
+  --color-line: #d9e6e8;
+  --color-ink: #0c2c3b;
+  --color-muted: #4c6672;
+  --color-contrast: #082d40;
+  --color-on-contrast: #ffffff;
+  --color-danger: #b3261e;
+
+  --shadow-lift: 0 24px 60px -24px var(--shade-lift);
+  --shadow-soft: 0 12px 32px -16px var(--shade-soft);
+
+  --breakpoint-nav: 64rem;
+}
+
+/* Ocean Teal, the default, so colours are right before any script runs (made with palette() in lib/color.ts). */
+:root {
+  --t-accent: #0da99b;
+  --t-strong: #0a8076;
+  --t-strong-hover: #0b5360;
+  --t-link: #0f746b;
+  --t-deep: #0b5360;
+  --t-accent-dark: #0da99b;
+  --t-strong-dark: #0a8076;
+  --t-strong-hover-dark: #0d6c64;
+  --t-link-dark: #51d2c3;
+  --t-tint: #b9f2e8;
+  --t-bright: #45d3c3;
+  --t-navy: #082d40;
+  --t-navy-deep: #051f2d;
+  --t-petrol: #0b5360;
+  --t-page-dark: #051721;
+  --t-mist-dark: #082730;
+  --t-surface-dark: #112b39;
+  --t-line-dark: #2c4758;
+}
+:root {
+  --color-navy: var(--t-navy);
+  --color-navy-deep: var(--t-navy-deep);
+  --color-petrol: var(--t-petrol);
+  --color-tint: var(--t-tint);
+  --color-bright: var(--t-bright);
+}
+/* Light surfaces. .on-light also resets a white card that sits on a dark section. */
+:root,
+.on-light {
+  --color-accent: var(--t-accent);
+  --color-strong: var(--t-strong);
+  --color-strong-hover: var(--t-strong-hover);
+  --color-link: var(--t-link);
+  --color-deep: var(--t-deep);
+  --color-chip: color-mix(in oklab, var(--t-tint) 48%, #fff);
+  --color-page: #ffffff;
+  --color-mist: #f5fafa;
+  --color-surface: #ffffff;
+  --color-line: #d9e6e8;
+  --color-ink: #0c2c3b;
+  --color-muted: #4c6672;
+  --color-contrast: var(--t-navy);
+  --color-on-contrast: #ffffff;
+  --color-danger: #b3261e;
+  --shade-lift: rgb(8 45 64 / 0.28);
+  --shade-soft: rgb(8 45 64 / 0.22);
+  /* Glass stays readable over any picture: a firmer fill, and stronger small text on it. */
+  --glass: rgb(255 255 255 / 0.78);
+  --glass-muted: #2d4957;
+  --glass-deep: color-mix(in oklab, var(--t-deep) 65%, #0c2c3b);
+  --glass-line: rgb(255 255 255 / 0.85);
+  --pane: linear-gradient(150deg, rgb(255 255 255 / 0.94), rgb(255 255 255 / 0.62));
+  --pane-line: rgb(255 255 255 / 0.95);
+}
+/* Accents on anything dark: dark mode, and the navy sections in either mode. */
+.on-dark,
+[data-mode='dark'],
+[data-mode='dark'] .on-light {
+  --color-accent: var(--t-accent-dark);
+  --color-strong: var(--t-strong-dark);
+  --color-strong-hover: var(--t-strong-hover-dark);
+  --color-link: var(--t-link-dark);
+  --color-deep: var(--t-link-dark);
+  --color-chip: color-mix(in oklab, var(--t-accent-dark) 20%, var(--t-surface-dark));
+  --color-contrast: var(--t-tint);
+  --color-on-contrast: var(--t-navy);
+}
+[data-mode='dark'],
+[data-mode='dark'] .on-light {
+  color-scheme: dark;
+  --color-page: var(--t-page-dark);
+  --color-mist: var(--t-mist-dark);
+  --color-surface: var(--t-surface-dark);
+  --color-line: var(--t-line-dark);
+  --color-ink: #eef6f8;
+  --color-muted: #a9c0ca;
+  --color-danger: #ff9c92;
+  --shade-lift: rgb(0 0 0 / 0.6);
+  --shade-soft: rgb(0 0 0 / 0.45);
+  --glass: color-mix(in oklab, var(--t-surface-dark) 82%, transparent);
+  --glass-muted: #cfe0e7;
+  --glass-deep: color-mix(in oklab, var(--t-link-dark) 72%, #fff);
+  --glass-line: rgb(255 255 255 / 0.14);
+  --pane: linear-gradient(150deg, color-mix(in oklab, var(--t-surface-dark) 96%, #fff 4%), color-mix(in oklab, var(--t-surface-dark) 62%, transparent));
+  --pane-line: rgb(255 255 255 / 0.12);
+}
+[data-design='elite'] {
+  --font-display: 'Plus Jakarta Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --color-page: #f2f7f8;
+}
+[data-design='elite'][data-mode='dark'] { --color-page: var(--t-page-dark); }
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 4.5rem;
+  }
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-bold text-balance;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  [data-design='elite'] :is(h1, h2) { font-weight: 500; letter-spacing: -0.045em; }
+  [data-design='elite'] :is(h3, h4) { font-weight: 600; letter-spacing: -0.03em; }
+  p { @apply text-pretty; }
+  button, summary, [role='button'] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  ::selection { background: var(--color-strong); color: #fff; }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible { outline-color: var(--color-tint); }
+  .on-dark .on-light :focus-visible { outline-color: var(--color-strong); outline-offset: -2px; }
+}
+
+/* ---------- Layout ---------- */
+
+/* The one page container: content is never wider than 1440px. Side margins come on top. */
+@utility shell {
+  width: 100%;
+  max-width: calc(1440px + 5rem);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) { padding-inline: 2.5rem; }
+}
+
+@utility section-pad {
+  padding-block: 5rem;
+  @media (width >= 64rem) { padding-block: 8rem; }
+}
+
+@utility h-section {
+  font-size: clamp(2rem, 1.25rem + 2.6vw, 3.5rem);
+  [data-design='elite'] & {
+    font-size: clamp(2.35rem, 1.2rem + 3.7vw, 4.6rem);
+    line-height: 1.02;
+  }
+}
+
+/* ---------- Surfaces ---------- */
+
+/* Variation One hero: one navy-to-accent gradient from edge to edge. The glows are placed from
+   the centre, so they stay beside the 1440px content on any screen and the photo fades into them. */
+@utility hero-backdrop {
+  background-color: var(--color-navy);
+  background-image:
+    radial-gradient(58rem 46rem at calc(50% + 50rem) 36%, color-mix(in oklab, var(--color-accent) 15%, transparent), transparent 72%),
+    radial-gradient(64rem 46rem at calc(50% - 58rem) 100%, color-mix(in oklab, var(--color-petrol) 60%, transparent), transparent 72%),
+    linear-gradient(100deg, color-mix(in oklab, var(--color-navy) 82%, var(--color-navy-deep)) 0%, var(--color-navy) 36%, color-mix(in oklab, var(--color-navy) 52%, var(--color-petrol)) 74%, color-mix(in oklab, var(--color-navy) 76%, var(--color-petrol)) 100%);
+}
+@utility hero-veil {
+  --veil: var(--color-navy);
+  background: linear-gradient(0deg, var(--veil) 0%, color-mix(in oklab, var(--veil) 84%, transparent) 30%, color-mix(in oklab, var(--veil) 12%, transparent) 66%, transparent);
+  @media (width >= 64rem) {
+    --edge: color-mix(in oklab, var(--color-navy) 72%, var(--color-petrol));
+    background: linear-gradient(90deg, color-mix(in oklab, var(--veil) 70%, transparent) 8%, color-mix(in oklab, var(--veil) 28%, transparent) 34%, color-mix(in oklab, var(--veil) 4%, transparent) 54%, color-mix(in oklab, var(--edge) 35%, transparent) 84%, color-mix(in oklab, var(--edge) 70%, transparent) 100%);
+  }
+}
+
+@utility glass-dark {
+  background: color-mix(in oklab, var(--color-navy) 64%, transparent);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  backdrop-filter: blur(18px) saturate(1.3);
+}
+
+/* Variation Two surfaces. `glass` blurs what is behind it, so it is kept for cards that overlap
+   a picture; `pane` gives the same look over plain backgrounds without that cost. */
+@utility glass {
+  --color-muted: var(--glass-muted);
+  --color-deep: var(--glass-deep);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  box-shadow: 0 30px 70px -36px var(--shade-lift);
+  backdrop-filter: blur(24px) saturate(1.5);
+}
+@utility pane {
+  background: var(--pane);
+  border: 1px solid var(--pane-line);
+  box-shadow: 0 24px 60px -36px var(--shade-lift);
+}
+
+/* A light that follows the pointer across a card. See `spot` in components/ui.tsx. */
+@utility spot {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+    background: radial-gradient(20rem circle at var(--x, 50%) var(--y, 50%), color-mix(in oklab, var(--color-bright) 30%, transparent), transparent 70%);
+  }
+  @media (hover: hover) {
+    &:hover::after { opacity: 1; }
+  }
+}
+
+/* Variation Two page background: soft light in the accent colour that stays put while the page scrolls. */
+@utility aura {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(52rem 40rem at 8% 4%, color-mix(in oklab, var(--color-tint) 85%, transparent), transparent 70%),
+    radial-gradient(46rem 38rem at 96% 30%, color-mix(in oklab, var(--color-bright) 26%, transparent), transparent 70%),
+    radial-gradient(60rem 40rem at 40% 108%, color-mix(in oklab, var(--color-petrol) 11%, transparent), transparent 70%);
+  [data-mode='dark'] & {
+    background:
+      radial-gradient(52rem 40rem at 8% 4%, color-mix(in oklab, var(--color-petrol) 60%, transparent), transparent 70%),
+      radial-gradient(46rem 38rem at 98% 34%, color-mix(in oklab, var(--color-strong) 26%, transparent), transparent 70%),
+      radial-gradient(60rem 40rem at 40% 108%, color-mix(in oklab, var(--color-bright) 14%, transparent), transparent 70%);
+  }
+}
+
+/* Variation Two feature panels: deep, layered accent gradient. */
+@utility island {
+  background:
+    radial-gradient(70% 90% at 88% 0%, color-mix(in oklab, var(--color-bright) 42%, transparent), transparent 62%),
+    radial-gradient(60% 80% at 0% 100%, color-mix(in oklab, var(--color-strong) 60%, transparent), transparent 68%),
+    linear-gradient(120deg, var(--color-navy), var(--color-petrol));
+}
+
+/* Variation Two hero: a calm off-white page, and a field of mint and light blue behind the portrait. */
+@utility hero-wash {
+  --wash: #fafcfd;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--wash) 88%, transparent) 62%, transparent);
+  [data-mode='dark'] & { --wash: var(--color-page); }
+}
+@utility hero-field {
+  --sky: #d3e6fb;
+  background:
+    radial-gradient(38rem 30rem at 0% 100%, var(--sky), transparent 78%),
+    linear-gradient(175deg, color-mix(in oklab, var(--color-tint) 62%, #fff), color-mix(in oklab, var(--color-tint) 45%, var(--sky)));
+  [data-mode='dark'] & {
+    --sky: color-mix(in oklab, var(--color-navy) 70%, var(--color-petrol));
+    background:
+      radial-gradient(38rem 30rem at 0% 100%, var(--sky), transparent 78%),
+      linear-gradient(165deg, color-mix(in oklab, var(--color-petrol) 62%, var(--color-page)), color-mix(in oklab, var(--color-petrol) 30%, var(--color-page)));
+  }
+}
+@utility hero-glow {
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-bright) 34%, transparent), transparent);
+  [data-mode='dark'] & { opacity: 0.45; }
+}
+
+/* ---------- Type and details ---------- */
+
+@utility text-tint-gradient {
+  background: linear-gradient(95deg, var(--color-tint), var(--color-bright));
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@utility text-accent-gradient {
+  background: linear-gradient(95deg, color-mix(in oklab, var(--color-deep) 65%, var(--color-link)), color-mix(in oklab, var(--color-accent) 76%, var(--color-link)));
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+@utility slim-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--color-accent) 45%, transparent) transparent;
+}
+
+/* A soft shine crosses the button on hover. */
+@utility sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1px auto -1px -40%;
+    width: 32%;
+    z-index: -1;
+    transform: skewX(-20deg) translateX(-60%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.32), transparent);
+  }
+  @media (hover: hover) {
+    &:hover::before {
+      transform: skewX(-20deg) translateX(620%);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+}
+
+/* ---------- Motion ---------- */
+
+/* Hero photo: one slow settle, then a barely visible drift. */
+@keyframes hero-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+@utility hero-drift {
+  animation: hero-drift 22s ease-in-out infinite alternate;
+  transform-origin: 60% 0%;
+}
+
+/* A large glow that slowly crosses the hero. Only transform moves, so it stays cheap. */
+@keyframes glow-drift {
+  from { transform: translate3d(-12%, -6%, 0) scale(1); }
+  to { transform: translate3d(16%, 10%, 0) scale(1.18); }
+}
+@utility glow-drift {
+  animation: glow-drift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes float-y {
+  from { transform: translateY(calc(var(--float, 7px) * -1)); }
+  to { transform: translateY(var(--float, 7px)); }
+}
+@utility float-y { animation: float-y 5s ease-in-out infinite alternate; }
+
+/* The mark inside the scroll hint slips down and fades. */
+@keyframes scroll-cue {
+  0%, 35% { transform: none; opacity: 1; }
+  85%, 100% { transform: translateY(0.7rem); opacity: 0; }
+}
+@utility scroll-cue { animation: scroll-cue 2.2s ease-in-out infinite; }
+
+/* The heartbeat line travels along its own path. pathLength is set to 100. */
+@keyframes pulse-run {
+  0% { stroke-dashoffset: 100; }
+  60%, 100% { stroke-dashoffset: -100; }
+}
+@utility pulse-run {
+  stroke-dasharray: 42 158;
+  animation: pulse-run 4.2s linear infinite;
+}
+
+/* Cross-fade when the colour, mode or variation changes. */
+::view-transition { pointer-events: none; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .pulse-run { animation: none; stroke-dasharray: none; }
+}
